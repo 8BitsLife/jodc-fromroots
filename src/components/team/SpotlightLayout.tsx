@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { TEAM, TEAM_GROUPS, type TeamGroup } from "../../data/team";
+import { TEAM, TEAM_GROUPS, type TeamGroup, type TeamMember } from "../../data/team";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { Avatar, GROUP_META, GroupHeader, ease, isOpenSeat, isPlaceholder, socialsFor } from "./shared";
 
@@ -34,9 +34,18 @@ function shuffled<T>(items: readonly T[]): T[] {
   return out;
 }
 
+/**
+ * Shuffled, but everyone still waiting on a photo goes to the end — a club
+ * mark in the middle of the strip reads as a gap rather than a person.
+ */
+function shuffledPhotosFirst(members: readonly TeamMember[]): TeamMember[] {
+  const order = shuffled(members);
+  return [...order.filter((m) => !isPlaceholder(m)), ...order.filter(isPlaceholder)];
+}
+
 function SpotlightGroup({ group, index }: { group: TeamGroup; index: number }) {
   // A fresh order on every page load, so nobody is always first; stable while the page is open.
-  const [members] = useState(() => shuffled(TEAM[group]));
+  const [members] = useState(() => shuffledPhotosFirst(TEAM[group]));
   // Lead with the first real profile rather than an open seat, if there is one.
   const [active, setActive] = useState(() => Math.max(0, members.findIndex((m) => !isOpenSeat(m))));
   const [direction, setDirection] = useState<1 | -1>(1);

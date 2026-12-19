@@ -95,7 +95,7 @@ export const TEAM: Record<TeamGroup, TeamMember[]> = {
     },
     {
       name: "Ansh Mahajan",
-      role: "Team Lead",
+      role: "Tech Lead",
       bio: "Talk is cheap. Show me the code.",
       image: "/team/ansh-mahajan.jpg",
       photo: "/team/full/ansh-mahajan.jpg",
@@ -105,7 +105,7 @@ export const TEAM: Record<TeamGroup, TeamMember[]> = {
     },
     {
       name: "Dhruv Arora",
-      role: "Team Lead",
+      role: "UI/UX Lead",
       bio: "It's all just a God's Plan.",
       image: "/team/dhruv-arora.jpg",
       photo: "/team/full/dhruv-arora.jpg",

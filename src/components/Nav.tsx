@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Github, Instagram, Linkedin, ArrowUpRight, ChevronDown } from "lucide-react";
 import { LogoMark } from "./LogoMark";
 import { LINKS, NAV, SITE } from "../data/site";
+import { useLiveEvent } from "../hooks/useLiveEvent";
 import type { Route } from "../hooks/useRoute";
 
 interface NavProps {
@@ -28,6 +29,8 @@ const spring = { type: "spring", stiffness: 420, damping: 34 } as const;
 const pill = "absolute inset-0 -z-10 rounded-full bg-white/[0.09] ring-1 ring-inset ring-white/10";
 
 export function Nav({ currentRoute = "home", onNavigate }: NavProps) {
+  // Only there while something is actually running; see useLiveEvent.
+  const liveEvent = useLiveEvent();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
@@ -308,6 +311,31 @@ export function Nav({ currentRoute = "home", onNavigate }: NavProps) {
                   </li>
                 );
               })}
+
+              {/* Whatever is on right now, sitting off-site. Last in the row so
+                  the club's own pages keep their order. */}
+              {liveEvent && (
+                <li>
+                  <a
+                    href={liveEvent.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-ash transition-colors hover:text-bone"
+                    title={`${liveEvent.name} — ${liveEvent.deadline.toLowerCase()} in ${liveEvent.countdown}`}
+                  >
+                    {liveEvent.label}
+                    <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-flame opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-flame" />
+                    </span>
+                    <ArrowUpRight
+                      size={13}
+                      aria-hidden="true"
+                      className="text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-flame"
+                    />
+                  </a>
+                </li>
+              )}
             </ul>
 
             <div className="flex shrink-0 items-center justify-end gap-1.5">
@@ -476,6 +504,33 @@ export function Nav({ currentRoute = "home", onNavigate }: NavProps) {
                     </a>
                   </motion.li>
                 ))}
+
+                {liveEvent && (
+                  <motion.li
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 + PAGES.length * 0.04, ease }}
+                  >
+                    <a
+                      href={liveEvent.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      onClick={closeMenus}
+                      className="flex min-h-[52px] items-center justify-between gap-3 rounded-2xl px-4 font-display text-xl font-semibold text-bone transition-colors hover:bg-white/[0.05]"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span aria-hidden="true" className="relative flex h-2 w-2">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-flame opacity-75" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-flame" />
+                        </span>
+                        {liveEvent.label}
+                      </span>
+                      <span className="rounded-full bg-flame/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-flame ring-1 ring-inset ring-flame/40">
+                        {liveEvent.countdown} left
+                      </span>
+                    </a>
+                  </motion.li>
+                )}
               </ul>
 
               <div className="mt-3 border-t border-white/10 pt-3">

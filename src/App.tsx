@@ -13,6 +13,7 @@ import { Join } from "./components/Join";
 import { Footer } from "./components/Footer";
 import { Atmosphere } from "./components/Atmosphere";
 import { Cursor } from "./components/Cursor";
+import { LiveEventBadge } from "./components/LiveEventBadge";
 import { Preloader, shouldShowPreloader } from "./components/Preloader";
 import { useRoute } from "./hooks/useRoute";
 
@@ -41,6 +42,7 @@ export default function App() {
       <Atmosphere />
       <Cursor />
       {revealed && <Nav currentRoute={route} onNavigate={navigate} />}
+      {revealed && <LiveEventBadge />}
 
       {/* Pages mount as the curtain lifts, so their entrance animations are seen. */}
       {!revealed ? null : route !== "home" ? (

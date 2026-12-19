@@ -31,6 +31,23 @@ export const LINKS = {
   email: "mailto:jodc@jiit.ac.in",
 } as const;
 
+/**
+ * The one thing happening right now. It gets a nav entry and a corner badge
+ * with a live countdown, and both disappear on their own once `until` passes —
+ * set `until` to the real deadline, or clear this to `null` to take it down.
+ */
+export const LIVE_EVENT = {
+  /** Short enough for the nav bar. */
+  label: "Inner Circle",
+  name: "Inner Circle Hack ’26",
+  /** For the corner badge on phones, where the full name crowds the screen. */
+  shortName: "Hack ’26",
+  /** What the countdown is counting down to. */
+  deadline: "Submissions close",
+  href: "https://inner-circle-hack-26.vercel.app/",
+  until: "2027-01-01T23:45:00+05:30",
+} as const;
+
 export type NavItem = { label: string; href: string };
 
 export const NAV: NavItem[] = [

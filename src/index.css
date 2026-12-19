@@ -422,3 +422,63 @@
   .hero-mark-glow,
   .hero-mark-glow::after { animation: none; opacity: 0.8; }
 }
+/* ── Live badge: a light running around the rim ──────────────────────────────
+   The pill clips a big conic-gradient square that spins behind it; only the
+   1px gap around the inner surface shows, so the highlight reads as a bead of
+   light travelling the rim rather than a spinning disc. */
+.rim-shine {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 200deg,
+    rgba(255, 122, 26, 0.35) 268deg,
+    var(--color-flame) 318deg,
+    #ffd9b8 342deg,
+    var(--color-flame-hot) 352deg,
+    transparent 360deg
+  );
+  animation: rim-spin 4.2s linear infinite;
+}
+
+/* A second, slower bead on the far side keeps the rim alive all the way round. */
+.rim-shine--trail {
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg 250deg,
+    rgba(255, 154, 60, 0.45) 320deg,
+    #ffe6cf 350deg,
+    transparent 360deg
+  );
+  animation-duration: 6.8s;
+  opacity: 0.7;
+}
+
+@keyframes rim-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* The same travelling light, bloomed out behind the pill. */
+.rim-glow {
+  position: absolute;
+  inset: -45%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 122, 26, 0.5), transparent 70%);
+  opacity: 0.55;
+  filter: blur(14px);
+  animation: rim-breathe 4.2s ease-in-out infinite;
+}
+
+@keyframes rim-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rim-shine { animation: none; }
+  .rim-glow { animation: none; opacity: 0.4; }
+}

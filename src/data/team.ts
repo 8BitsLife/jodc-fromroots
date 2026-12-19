@@ -93,6 +93,26 @@ export const TEAM: Record<TeamGroup, TeamMember[]> = {
       linkedin: "https://www.linkedin.com/in/krrishrawat/",
       instagram: "https://www.instagram.com/krrishh.rawat/",
     },
+    {
+      name: "Ansh Mahajan",
+      role: "Team Lead",
+      bio: "Talk is cheap. Show me the code.",
+      image: "/team/ansh-mahajan.jpg",
+      photo: "/team/full/ansh-mahajan.jpg",
+      github: "https://github.com/Mercy036",
+      linkedin: "https://www.linkedin.com/in/ansh-mahajan-46115a267/",
+      instagram: "https://www.instagram.com/anshmahajan_03/",
+    },
+    {
+      name: "Dhruv Arora",
+      role: "Team Lead",
+      bio: "It's all just a God's Plan.",
+      image: "/team/dhruv-arora.jpg",
+      photo: "/team/full/dhruv-arora.jpg",
+      github: "https://github.com/DhruvArora0204",
+      linkedin: "https://www.linkedin.com/in/dhruv-arora-35751a319",
+      instagram: "https://www.instagram.com/_dhruv_0204",
+    },
   ],
   "Core Team": [
     {
